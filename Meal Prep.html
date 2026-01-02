@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meal Prep Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #667eea; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; text-align: center; border-radius: 15px 15px 0 0; }
+        .nav { display: flex; flex-wrap: wrap; gap: 10px; padding: 15px; background: #f5f5f5; }
+        .nav button { padding: 10px 20px; background: white; border: 2px solid #667eea; border-radius: 20px; color: #667eea; font-weight: bold; cursor: pointer; }
+        .nav button.active, .nav button:hover { background: #667eea; color: white; }
+        .content { padding: 30px; }
+        .section { display: none; }
+        .section.active { display: block; }
+        h2 { color: #667eea; border-bottom: 3px solid #667eea; padding-bottom: 10px; margin-bottom: 20px; }
+        h3 { color: #764ba2; margin: 20px 0 10px 0; }
+        .warning { background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin: 15px 0; }
+        .tip { background: #d1ecf1; border-left: 4px solid #17a2b8; padding: 15px; margin: 15px 0; }
+        .success { background: #d4edda; border-left: 4px solid #28a745; padding: 15px; margin: 15px 0; }
+        .checklist-item { padding: 8px; background: #f8f9fa; margin: 5px 0; border-radius: 5px; }
+        .checklist-item input { margin-right: 10px; }
+        .checklist-item.checked { opacity: 0.5; text-decoration: line-through; }
+        .meal-card { background: #f8f9fa; padding: 15px; margin: 10px 0; border-radius: 8px; border-left: 4px solid #667eea; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th { background: #667eea; color: white; padding: 12px; text-align: left; }
+        td { padding: 12px; border-bottom: 1px solid #ddd; }
+        .btn-print { padding: 12px 25px; background: #28a745; color: white; border: none; border-radius: 20px; cursor: pointer; margin: 20px 0; }
+        @media print { .nav, .btn-print { display: none; } .section { display: block !important; page-break-after: always; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🍽️ 2-Week Meal Prep Plan</h1>
+            <p>Carmen & You - Complete Guide</p>
+        </div>
+        
+        <div class="nav">
+            <button onclick="showSection('overview')" class="active">Overview</button>
+            <button onclick="showSection('shopping')">Shopping</button>
+            <button onclick="showSection('sessions')">All Prep Sessions</button>
+            <button onclick="showSection('meals')">Daily Meals</button>
+            <button onclick="showSection('carmen')">Carmen's Cycle</button>
+            <button onclick="showSection('storage')">Storage</button>
+        </div>
+        
+        <div class="content">
+            <!-- OVERVIEW -->
+            <div id="overview" class="section active">
+                <h2>📊 System Overview</h2>
+                <div class="success"><strong>Strategy:</strong> Cook every 2-3 days for freshness. 14-16 days, 5 sessions, $82-106/person/day</div>
+                
+                <h3>2-Week Schedule</h3>
+                <table>
+                    <tr><th>Day</th><th>Activity</th><th>Time</th></tr>
+                    <tr><td>Day 1 (Sun)</td><td>🔥 SESSION 1: Chicken, rice, veggies, breakfasts</td><td>3h</td></tr>
+                    <tr><td>Day 2-3</td><td>Eat prepped meals</td><td>-</td></tr>
+                    <tr><td>Day 4 (Wed)</td><td>🔥 SESSION 2: Tilapia, pasta, veggies</td><td>2.5h</td></tr>
+                    <tr><td>Day 5-6</td><td>Eat prepped meals + Move milanesas from freezer</td><td>-</td></tr>
+                    <tr><td>Day 7 (Sat)</td><td>🔥 SESSION 3: Quinoa bowls, sweet potatoes</td><td>2.5h</td></tr>
+                    <tr><td>Day 8</td><td>Eat prepped meals</td><td>-</td></tr>
+                    <tr><td>Day 9 (Mon)</td><td>🔥 SESSION 4: Tuna, tacos, Carmen's cycle foods</td><td>2.5h</td></tr>
+                    <tr><td>Day 10-11</td><td>Eat prepped meals</td><td>-</td></tr>
+                    <tr><td>Day 12 (Thu)</td><td>🔥 SESSION 5: Final tilapia & milanesas</td><td>2h</td></tr>
+                    <tr><td>Day 13-14</td><td>Finish remaining meals</td><td>-</td></tr>
+                </table>
+                
+                <div class="warning"><strong>⚠️ CRITICAL - FREEZER PLAN:</strong><br>
+                • Day 1: Freeze Herb + Mustard milanesas (3kg)<br>
+                • Day 6 EVENING: Move frozen milanesas to fridge to thaw<br>
+                • Days 7-14: Use thawed milanesas for dinners</div>
+                
+                <h3>Protein Distribution</h3>
+                <div class="meal-card">
+                    <strong>Week 1:</strong> Whole chicken (Days 1-3), Tilapia 1kg (Days 4-6), Ground meat 500g (Day 4 pasta), Tajín milanesas (dinners Days 1-7 - STAY IN FRIDGE)
+                </div>
+                <div class="meal-card">
+                    <strong>Week 2:</strong> Tuna 819g (Days 9-11), Ground meat 640g (Days 9-10), Tilapia 1.12kg (Days 12-13), Herb + Mustard milanesas (dinners Days 7-14 - THAW from freezer Day 6)
+                </div>
+                
+                <button class="btn-print" onclick="window.print()">🖨️ Print Full Guide</button>
+            </div>
+            
+            <!-- SHOPPING -->
+            <div id="shopping" class="section">
+                <h2>🛒 HEB El Uro Shopping List</h2>
+                <div class="tip"><strong>Total: $2,200-2,700 MXN</strong> (+ $800-1,000 containers)</div>
+                
+                <h3>✅ Vegetables</h3>
+                <div class="checklist-item"><input type="checkbox" onchange="toggleCheck(this)"><label>3kg pimientos mixtos $75-90</label></div>
+                <div class="checklist-item"><input type="checkbox" onchange="toggleCheck(this)"><label>2kg brócoli $50-60</label></div>
+                <div class="checklist-item"><input type="checkbox" onchange="toggleCheck(this)"><label>1.5kg coliflor $40-50</label></div>
+                <div class="checklist-item"><input type="checkbox" onchange="toggleCheck(this)"><label>3 manojos espinacas/kale $60-75</label></div>
+                <div class="checklist-item"><input type="checkbox" onchange="toggleCheck(this)"><label>2kg calabacitas $40-50</label></div>
+                <div class="checklist-item"><input type="checkbox" onchange="toggleCheck(this)"><label>1.5kg zanahorias $25-30</label></div>
+                <div class="checklist-item"><input type="checkbox" onchange="toggleCheck(this)"><label>800g champiñones $50-65</label></div>
+                <div class="checklist-item"><input type="checkbox" onchange="toggleCheck(this)"><label>3 lechugas romanas $45-60</label></div>
+                <div class="checklist-item"><input type="checkbox" onchange="toggleCheck(this)"><label>2kg jitomates $50-60</label></div>
+                <div class="checklist-item"><input type="checkbox" onchange="toggleCheck(this)"><label>2 cebollas grandes $20-25</label></div>
+                <div class="checklist-item"><input type="checkbox" onchange="toggleCheck(this)"><label>1 cabeza ajo $15-20</label></div>
+                <div class="checklist-item"><input type="checkbox" onchange="toggleCheck(this)"><label>1 manojo cilantro $10-15</label></div>
+                <div class="checklist-item"><input type="checkbox" onchange="toggleCheck(this)"><label>4 limones $20-30</label></div>
+                <div class="checklist-item"><input type="checkbox" onchange="toggleCheck(this)"><label>1 repollo chico $25-30</label></div>
+                
+                <h3>✅ Carbs</h3>
+                <div class="checklist-item"><input type="checkbox" onchange="toggleCheck(this)"><label>2kg arroz integral $70-90</label></div>
+                <div class="checklist-item"><input type="checkbox" onchange="toggleCheck(this)"><label>1kg quinoa $80-100</label></div>
+                <div class="checklist-item"><input type="checkbox" onchange="toggleCheck(this)"><label>1.5kg camotes $35-45</label></div>
+                <div class="checklist-item"><input type="checkbox" onchange="toggleCheck(this)"><label>500g pasta integral $40-50</label></div>
+                <div class="checklist-item"><input type="checkbox" onchange="toggleCheck(this)"><label>500g pasta regular $30-40</label></div>
+                <div class="checklist-item"><input type="checkbox" onchange="toggleCheck(this)"><label>1kg avena $45-60</label></div>
+                <div class="checklist-item"><input type="checkbox" onchange="toggleCheck(this)"><label>Tortillas maíz (30) $35-45</label></div>
+                
+                <h3>✅ Protein & Dairy</h3>
+                <div class="checklist-item"><input type="checkbox" onchange="toggleCheck(this)"><label>24 huevos $80-100</label></div>
+                <div class="checklist-item"><input type="checkbox" onchange="toggleCheck(this)"><label>1.5L yogurt griego $90-110</label></div>
+                <div class="checklist-item"><input type="checkbox" onchange="toggleCheck(this)"><label>400g queso panela $60-75</label></div>
+                <div class="checklist-item"><input type="checkbox" onchange="toggleCheck(this)"><label>500ml leche $25-30</label></div>
+                <div class="checklist-item"><input type="checkbox" onchange="toggleCheck(this)"><label>3 latas frijoles negros $60-75</label></div>
+                <div class="checklist-item"><input type="checkbox" onchange="toggleCheck(this)"><label>2 latas garbanzos $40-50</label></div>
+                
+                <h3>✅ Fats & Fruits</h3>
+                <div class="checklist-item"><input type="checkbox" onchange="toggleCheck(this)"><label>4 aguacates $60-80</label></div>
+                <div class="checklist-item"><input type="checkbox" onchange="toggleCheck(this)"><label>250g nueces/almendras $70-90</label></div>
+                <div class="checklist-item"><input type="checkbox" onchange="toggleCheck(this)"><label>Crema cacahuate $60-80</label></div>
+                <div class="checklist-item"><input type="checkbox" onchange="toggleCheck(this)"><label>6-8 plátanos $25-35</label></div>
+                <div class="checklist-item"><input type="checkbox" onchange="toggleCheck(this)"><label>500g fresas $50-70</label></div>
+                <div class="checklist-item"><input type="checkbox" onchange="toggleCheck(this)"><label>2 manzanas $25-30</label></div>
+                <div class="checklist-item"><input type="checkbox" onchange="toggleCheck(this)"><label>2 naranjas $20-25</label></div>
+                
+                <h3>✅ Pantry</h3>
+                <div class="checklist-item"><input type="checkbox" onchange="toggleCheck(this)"><label>2 cajas caldo pollo $60-80</label></div>
+                <div class="checklist-item"><input type="checkbox" onchange="toggleCheck(this)"><label>2 latas tomate $40-50</label></div>
+                <div class="checklist-item"><input type="checkbox" onchange="toggleCheck(this)"><label>Miel $40-60</label></div>
+                <div class="checklist-item"><input type="checkbox" onchange="toggleCheck(this)"><label>Vinagre $40-60</label></div>
+                <div class="checklist-item"><input type="checkbox" onchange="toggleCheck(this)"><label>Salsa soya $30-40</label></div>
+                
+                <h3>✅ Equipment</h3>
+                <div class="checklist-item"><input type="checkbox" onchange="toggleCheck(this)"><label>6 contenedores vidrio $600-700</label></div>
+                <div class="checklist-item"><input type="checkbox" onchange="toggleCheck(this)"><label>2 charolas hornear $200-300</label></div>
+            </div>
+            
+            <!-- ALL SESSIONS -->
+            <div id="sessions" class="section">
+                <h2>👨‍🍳 All 5 Prep Sessions</h2>
+                
+                <h3>SESSION 1 - Day 1 (Sunday) - 3 Hours</h3>
+                <div class="meal-card">
+                    <strong>Make:</strong> Whole chicken, brown rice, roasted veggies, overnight oats (6), egg muffins (12)<br>
+                    <strong>Timeline:</strong><br>
+                    0:00-0:15 Preheat oven 200°C, chop veggies<br>
+                    0:15-0:30 Season & roast chicken (1.5hrs at 200°C)<br>
+                    0:30-0:45 Start rice cooker + FREEZE Herb/Mustard milanesas<br>
+                    0:45-1:00 Prep veggie sheets for roasting<br>
+                    1:00-1:20 Make overnight oats (6 containers)<br>
+                    1:20-1:45 Make egg muffin mixture<br>
+                    1:45-2:00 Remove chicken, lower oven to 180°C<br>
+                    2:00-2:10 Bake egg muffins 25-30min<br>
+                    2:10-2:25 Roast veggies at 200°C<br>
+                    2:25-2:45 Shred chicken into 4 containers<br>
+                    2:45-3:00 Store everything & clean
+                </div>
+                <div class="warning">⚠️ CAUTIONS: Check pot handle oven-safe. Set timers. Label containers. Cool food before storing.</div>
+                
+                <h3>SESSION 2 - Day 4 (Wednesday) - 2.5 Hours</h3>
+                <div class="meal-card">
+                    <strong>Make:</strong> Tilapia (1kg), pasta with meat sauce, roasted veggies, overnight oats (6)<br>
+                    <strong>Timeline:</strong><br>
+                    0:00-0:20 Start meat sauce (500g ground meat + tomatoes)<br>
+                    0:20-0:40 Season tilapia (lime, garlic, paprika)<br>
+                    0:40-1:00 Boil pasta, chop veggies, preheat oven<br>
+                    1:00-1:20 Bake tilapia 12-15min at 200°C<br>
+                    1:20-1:45 Roast veggies (peppers, kale, cauliflower)<br>
+                    1:45-2:10 Mix pasta + sauce, make more overnight oats<br>
+                    2:10-2:30 Store & clean
+                </div>
+                <div class="warning">⚠️ Tilapia MUST be used within 2-3 days!</div>
+                
+                <h3>SESSION 3 - Day 7 (Saturday) - 2.5 Hours</h3>
+                <div class="meal-card">
+                    <strong>Make:</strong> Quinoa bowls, sweet potatoes, veggie batch, egg muffins (12)<br>
+                    <strong>Timeline:</strong><br>
+                    0:00-0:20 Start quinoa in rice cooker, heat black beans<br>
+                    0:20-0:50 Roast sweet potatoes + veggies at 200°C<br>
+                    0:50-1:20 Make new egg muffin batch<br>
+                    1:20-1:40 Bake egg muffins 25-30min<br>
+                    1:40-2:10 Assemble quinoa bowls (quinoa + beans + roasted veggies)<br>
+                    2:10-2:30 Store & clean
+                </div>
+                <div class="warning">⚠️ TONIGHT: Move frozen milanesas to fridge to thaw for Week 2!</div>
+                
+                <h3>SESSION 4 - Day 9 (Monday) - 2.5 Hours</h3>
+                <div class="meal-card">
+                    <strong>Make:</strong> Tuna (seared), ground meat tacos, Carmen's cycle-support foods, overnight oats<br>
+                    <strong>Timeline:</strong><br>
+                    0:00-0:25 Make taco meat (640g ground + spices), warm tortillas<br>
+                    0:25-0:45 Quick-sear tuna slices (2-3min per side)<br>
+                    0:45-1:15 Roast sweet potatoes + dark leafy greens (iron for Carmen)<br>
+                    1:15-1:45 Make spinach + chickpea curry (magnesium)<br>
+                    1:45-2:10 Make overnight oats + dark chocolate energy bites<br>
+                    2:10-2:30 Store & clean
+                </div>
+                <div class="success">💜 Carmen's cycle support: Extra iron, magnesium, anti-inflammatory foods!</div>
+                
+                <h3>SESSION 5 - Day 12 (Thursday) - 2 Hours</h3>
+                <div class="meal-card">
+                    <strong>Make:</strong> Final tilapia batch, simple veggie roast, use remaining ingredients<br>
+                    <strong>Timeline:</strong><br>
+                    0:00-0:20 Season & bake remaining tilapia (1.12kg)<br>
+                    0:20-0:50 Roast final veggie batch (whatever's left)<br>
+                    0:50-1:20 Cook remaining quinoa or rice<br>
+                    1:20-1:45 Make simple salads for final days<br>
+                    1:45-2:00 Store & clean
+                </div>
+                <div class="tip">💡 This session is lighter - assess what's left and cook accordingly!</div>
+            </div>
+            
+            <!-- DAILY MEALS -->
+            <div id="meals" class="section">
+                <h2>🍱 Daily Meal Assembly</h2>
+                
+                <h3>BREAKFAST (Every Day - Mix & Match)</h3>
+                <div class="meal-card">
+                    <strong>Option 1:</strong> 2 egg muffins + 1 plátano + café<br>
+                    <strong>Option 2:</strong> 1 overnight oats container<br>
+                    <strong>Option 3:</strong> 2 scrambled eggs (fresh) + tortilla + aguacate<br>
+                    <strong>Option 4:</strong> Greek yogurt + fresas + almendras + miel
+                </div>
+                
+                <h3>LUNCH - Days 1-3</h3>
+                <div class="meal-card">
+                    <strong>Shredded Chicken Bowl</strong><br>
+                    • 150g shredded chicken (microwave 2min)<br>
+                    • ¾ cup brown rice<br>
+                    • Roasted veggies<br>
+                    • Top: aguacate + limón + cilantro<br>
+                    <em>Carmen: Pack in container, microwave at work</em>
+                </div>
+                
+                <h3>DINNER - Days 1-7</h3>
+                <div class="meal-card">
+                    <strong>Chicken Milanesa Plate</strong><br>
+                    • 2 milanesas (air fryer 5min at 180°C)<br>
+                    • Brown rice or quinoa<br>
+                    • Side salad or roasted veggies
+                </div>
+                
+                <h3>LUNCH - Days 4-6</h3>
+                <div class="meal-card">
+                    <strong>Pasta with Meat Sauce</strong><br>
+                    • Pasta + sauce (microwave 2-3min)<br>
+                    • Side salad<br>
+                    • Queso fresco on top
+                </div>
+                <div class="meal-card">
+                    <strong>Tilapia Tacos</strong><br>
+                    • Tilapia (reheat 1-2min)<br>
+                    • Corn tortillas<br>
+                    • Cabbage slaw + aguacate + limón
+                </div>
+                
+                <h3>LUNCH - Days 7-11</h3>
+                <div class="meal-card">
+                    <strong>Quinoa Power Bowl</strong><br>
+                    • Quinoa + black beans<br>
+                    • Roasted sweet potatoes + veggies<br>
+                    • Aguacate + limón
+                </div>
+                <div class="meal-card">
+                    <strong>Tuna Bowl (Days 9-11)</strong><br>
+                    • Seared tuna (cold or quick reheat)<br>
+                    • Quinoa or rice<br>
+                    • Veggies + sesame seeds
+                </div>
+                
+                <h3>DINNER - Days 8-14</h3>
+                <div class="meal-card">
+                    <strong>Chicken Milanesa (Herb or Mustard - THAWED)</strong><br>
+                    • 2 milanesas (air fryer 5-7min at 180°C)<br>
+                    • Sweet potato or quinoa<br>
+                    • Roasted veggies or salad
+                </div>
+            </div>
+            
+            <!-- CARMEN'S CYCLE -->
+            <div id="carmen" class="section">
+                <h2>💜 Carmen's Cycle Support (Days 8-12)</h2>
+                <div class="success">Extra nutritional support during menstruation - prepared in Session 4!</div>
+                
+                <h3>Key Nutrients Needed</h3>
+                <div class="meal-card">
+                    <strong>Iron (combat blood loss):</strong><br>
+                    • Spinach, kale, ground meat, chickpeas<br>
+                    • Pair with vitamin C (limón, orange) for absorption<br>
+                    <br>
+                    <strong>Magnesium (reduce cramping):</strong><br>
+                    • Dark leafy greens, almendras, dark chocolate, avocado<br>
+                    <br>
+                    <strong>Omega-3 (anti-inflammatory):</strong><br>
+                    • Tuna, walnuts<br>
+                    <br>
+                    <strong>B Vitamins (energy):</strong><br>
+                    • Eggs, chicken, beans<br>
+                    <br>
+                    <strong>Complex Carbs (mood stability):</strong><br>
+                    • Sweet potatoes, quinoa, oats
+                </div>
+                
+                <h3>Special Cycle Meals (Session 4)</h3>
+                <div class="meal-card">
+                    <strong>Spinach & Chickpea Curry</strong><br>
+                    • 2 cups spinach (iron)<br>
+                    • 1 can chickpeas (iron + magnesium)<br>
+                    • ½ can coconut milk<br>
+                    • Cúrcuma (anti-inflammatory)<br>
+                    • Serve over brown rice
+                </div>
+                
+                <div class="meal-card">
+                    <strong>Sweet Potato & Kale Bowl</strong><br>
+                    • Roasted sweet potatoes (complex carbs)<br>
+                    • Massaged kale (iron + magnesium)<br>
+                    • Tuna or chicken<br>
+                    • Aguacate + limón
+                </div>
+                
+                <div class="meal-card">
+                    <strong>Energy Bites (Snack)</strong><br>
+                    • Oats + crema cacahuate + miel + dark chocolate chips<br>
+                    • Roll into balls, refrigerate<br>
+                    • Great for quick energy + magnesium
+                </div>
+                
+                <div class="tip">💡 Stay hydrated! Carmen should drink extra water during Days 8-12. Herbal teas (manzanilla, jengibre) help with cramping.</div>
+            </div>
+            
+            <!-- STORAGE -->
+            <div id="storage" class="section">
+                <h2>📦 Storage & Food Safety</h2>
+                
+                <h3>Refrigerator Organization</h3>
+                <div class="meal-card">
+                    <strong>Top Shelf:</strong> Proteins (chicken, fish, ground meat)<br>
+                    <strong>Middle Shelf:</strong> Carbs (rice, quinoa, pasta) + Cooked veggies<br>
+                    <strong>Bottom Shelf:</strong> Breakfasts (egg muffins, overnight oats) + Fresh produce
+                </div>
+                
+                <h3>Freezer Strategy</h3>
+                <div class="meal-card">
+                    <strong>Day 1:</strong> Freeze Herb + Mustard milanesas (3kg) - wrap individually or in portions<br>
+                    <strong>Day 6 Evening:</strong> Move to fridge to thaw overnight<br>
+                    <strong>Days 7-14:</strong> Use thawed milanesas (good for 5-7 days after thawing)
+                </div>
+                
+                <h3>Food Safety Rules</h3>
+                <div class="warning">
+                    <strong>⚠️ Maximum Storage Times:</strong><br>
+                    • Cooked chicken: 3-4 days<br>
+                    • Fish (tilapia, tuna): 2-3 days MAX<br>
+                    • Ground meat dishes: 3-4 days<br>
+                    • Roasted vegetables: 4-5 days<br>
+                    • Cooked grains: 4-5 days<br>
+                    • Egg muffins: 5-7 days<br>
+                    • Overnight oats: 5-7 days
+                </div>
+                
+                <div class="tip">
+                    <strong>💡 Storage Tips:</strong><br>
+                    • Always label containers with date made<br>
+                    • Cool food completely before storing (max 2 hours at room temp)<br>
+                    • Store sauces/dressings separately when possible<br>
+                    • Reheat to 75°C (165°F) internal temp<br>
+                    • When in doubt, throw it out!
+                </div>
+                
+                <h3>Reheating Guide</h3>
+                <div class="meal-card">
+                    <strong>Microwave:</strong> 2-3 minutes, stir halfway<br>
+                    <strong>Air Fryer (milanesas):</strong> 5-7 min at 180°C<br>
+                    <strong>Stovetop (sauces):</strong> Low heat, stir frequently<br>
+                    <strong>Oven:</strong> 180°C, covered with foil, 10-15 min
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showSection(id) {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            
+            const buttons = document.querySelectorAll('.nav button');
+            buttons.forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+        
+        function toggleCheck(checkbox) {
+            const item = checkbox.parentElement;
+            if(checkbox.checked) {
+                item.classList.add('checked');
+            } else {
+                item.classList.remove('checked');
+            }
+        }
+    </script>
+</body>
+</html>
